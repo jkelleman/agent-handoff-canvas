@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="See, approve and audit a remote agent: React components showing an autonomy state rail and a guardrail card holding a destructive action for approval."></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/card.png"><img src="assets/card.gif" alt="Handoff screens for a cloud agent. Shows a developer what a remote agent is doing, and holds risky steps until a person approves them. Animation: a progress rail pauses at a yellow Approve?, then runs and ends with a blue check." width="100%"></picture></p>
 
 # agent-handoff-canvas
 
