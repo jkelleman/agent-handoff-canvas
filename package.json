@@ -1,7 +1,7 @@
 {
-  "name": "fabric-agent-canvas",
+  "name": "agent-handoff-canvas",
   "version": "0.1.0",
-  "description": "React/TypeScript components modeling the handoff between developer terminals and cloud lakehouse agents: state indicators, guardrail review cards, and diff drawers.",
+  "description": "React and TypeScript components for handing a long-running task from a terminal to a cloud agent: state indicators, approval cards for risky actions, and recovery diff drawers.",
   "author": "Jen Kelleman",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -32,8 +34,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jkelleman/fabric-agent-canvas.git"
+    "url": "git+https://github.com/jkelleman/agent-handoff-canvas.git"
   },
-  "homepage": "https://aiwithjen.com/work/project-osmos#canvas-mockup",
-  "keywords": ["react", "agentic-ai", "human-in-the-loop", "microsoft-fabric", "lakehouse", "design-system"]
+  "homepage": "https://aiwithjen.com/code",
+  "keywords": [
+    "react",
+    "agentic-ai",
+    "human-in-the-loop",
+    "agent-ux",
+    "approvals",
+    "design-system"
+  ]
 }

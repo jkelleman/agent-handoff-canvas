@@ -7,7 +7,7 @@ import { RecoveryTelemetryBanner } from "./RecoveryTelemetryBanner";
 import { useAgentRun } from "./useAgentRun";
 import type { AgentState, AstDiffLine, LogLine } from "./types";
 
-export interface FabricAgentTaskCenterProps {
+export interface AgentTaskCenterProps {
   taskName?: string;
   /** Log lines revealed as the task reaches each state. */
   logs?: Partial<Record<AgentState, LogLine[]>>;
@@ -20,13 +20,13 @@ export interface FabricAgentTaskCenterProps {
 
 const DEFAULT_LOGS: Partial<Record<AgentState, LogLine[]>> = {
   awaiting_approval: [
-    { level: "info", text: "$ osmos plan --target sales_lakehouse.orders_daily" },
+    { level: "info", text: "$ agent plan --target sales_lakehouse.orders_daily" },
     { level: "success", text: "✔ Pre-flight AST analysis passed" },
     { level: "success", text: "✔ Token budget within limit" },
     { level: "warning", text: "⚠ write_mode=OVERWRITE requires human approval" },
   ],
   running_remote: [
-    { level: "info", text: "→ Execution plan handed off to Fabric Spark session" },
+    { level: "info", text: "→ Execution plan handed off to a remote Spark session" },
     { level: "info", text: "→ CLI detached · remote session persists" },
     { level: "info", text: "… Spark stage 3/7 · partition writes in progress" },
   ],
@@ -50,14 +50,14 @@ const SEQUENCE: AgentState[] = ["awaiting_approval", "running_remote", "healing"
 const LEVEL_CLASS = { info: "text-slate-400", success: "text-emerald-400", warning: "text-amber-300", error: "text-rose-400" };
 
 /** Full task-center canvas composed from the library primitives. */
-export function FabricAgentTaskCenter({
+export function AgentTaskCenter({
   taskName = "orders_daily backfill",
   logs = DEFAULT_LOGS,
   diff = DEFAULT_DIFF,
   driftError = "AnalysisException: partition column type mismatch (date ≠ string)",
   approvalDetail = "Destructive write: OVERWRITE on 1 partition set.",
   simulate = true,
-}: FabricAgentTaskCenterProps) {
+}: AgentTaskCenterProps) {
   const run = useAgentRun({ requiresApproval: true, simulate });
   const index = SEQUENCE.indexOf(run.state);
   const cu = Math.max(0, Math.min(100, Math.round((index / 3) * 62 + (run.state === "healing" ? 9 : 0))));
@@ -68,7 +68,7 @@ export function FabricAgentTaskCenter({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/70 px-4 py-3">
         <div className="flex items-center gap-2 text-slate-200">
           <span className="h-2 w-2 rounded-full bg-blue-400" />
-          <span className="font-semibold">Fabric Agent Task Center</span>
+          <span className="font-semibold">Agent Task Center</span>
           <span className="text-slate-500">· {taskName}</span>
         </div>
         <div className="flex items-center gap-4 text-slate-400">
@@ -96,7 +96,7 @@ export function FabricAgentTaskCenter({
           <div>
             <div className="mb-1 flex items-center justify-between text-slate-400">
               <span className="flex items-center gap-1">
-                <Gauge className="h-3.5 w-3.5" aria-hidden /> CU budget
+                <Gauge className="h-3.5 w-3.5" aria-hidden /> Compute budget
               </span>
               <span className="text-slate-200">{cu}%</span>
             </div>
@@ -124,7 +124,7 @@ export function FabricAgentTaskCenter({
           )}
 
           <p className="text-[10px] leading-relaxed text-slate-500">
-            Sync hint: resume from any terminal with <span className="text-slate-300">osmos attach</span>.
+            Sync hint: resume from any terminal with <span className="text-slate-300">agent attach</span>.
           </p>
         </div>
       </div>
